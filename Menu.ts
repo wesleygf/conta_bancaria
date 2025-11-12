@@ -9,7 +9,7 @@ export function main() {
 
     let contas: ContaController = new ContaController();
 
-    let opcao, numero, agencia, tipo, saldo, limite, aniversario: number;
+    let opcao, numero, agencia, tipo, saldo, limite, aniversario, valor, numeroDestino: number;
     let titular: string;
     const tiposContas = ['Conta Corrente', 'Conta Poupanca']
 
@@ -117,7 +117,7 @@ export function main() {
             case 4:
                 console.log(colors.fg.whitestrong, "\n\nAtualizar dados da Conta\n\n", colors.reset);
 
-                console.log("Digitet o numero da Conta:");
+                console.log("Digite o numero da Conta:");
                 numero = readlinesync.questionInt("");
 
                 let conta = contas.buscarNoArray(numero);
@@ -141,7 +141,7 @@ export function main() {
                         console.log("Digite o Limite da Conta (R$): ");
                         limite = readlinesync.questionFloat("");
                         contas.atualizar(
-                            new ContaCorrente(contas.gerarNumero(), agencia, tipo, titular, saldo, limite)
+                            new ContaCorrente(numero, agencia, tipo, titular, saldo, limite)
                         );
                         break;
                     case 2:
@@ -150,7 +150,7 @@ export function main() {
                         aniversario = readlinesync.questionInt("");
                         contas.atualizar(
                             new ContaPoupanca(
-                                contas.gerarNumero(), agencia, tipo, titular, saldo, aniversario));
+                                numero, agencia, tipo, titular, saldo, aniversario));
 
                     }
                 }else{
@@ -173,15 +173,42 @@ export function main() {
             case 6:
                 console.log(colors.fg.whitestrong, "\n\nSaque\n\n", colors.reset);
 
+                console.log("Digite o nomero da Conta: ");
+                numero = readlinesync.questionInt("");
+
+                console.log("\Digite o valor do Saque (R$): ");
+                valor = readlinesync.questionFloat("");
+
+                contas.sacar(numero, valor);
+
                 keyPress()
                 break;
             case 7:
                 console.log(colors.fg.whitestrong, "\n\nDepósito\n\n", colors.reset);
 
+                console.log("Digite o numero da Conta: ");
+                numero = readlinesync.questionInt("");
+
+                console.log("\nDigite o valor do Deposito (R$): ");
+                valor = readlinesync.questionFloat("");
+
+                contas.depositar(numero, valor);
+
                 keyPress()
                 break;
             case 8:
                 console.log(colors.fg.whitestrong, "\n\nTransferência entre Contas\n\n", colors.reset);
+
+                console.log("Digite o numero da Conta de Origem: ");
+                numero = readlinesync.questionInt("");
+
+                console.log("Digite o numero da Conta de Destino: ")
+                numeroDestino = readlinesync.questionInt("");
+
+                console.log("\nDigite o valor do Deposito (R$): ");
+                valor = readlinesync.questionFloat("");
+
+                contas.transferir(numero, numeroDestino, valor);
 
                 keyPress()
                 break;

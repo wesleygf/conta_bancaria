@@ -11,7 +11,7 @@ export class ContaController implements ContaRepository {
         
         let buscaConta = this.buscarNoArray(numero);
         if(buscaConta != null){
-            buscaConta.visualizar
+            buscaConta.visualizar();
         }else
             console.log(colors.fg.red, "\nA conta numero: "+ numero
                 + " nao foi encontrada!", colors.reset
@@ -26,7 +26,7 @@ export class ContaController implements ContaRepository {
 
     cadastrar(conta: Conta): void {
         this.listContas.push(conta);
-        console.log(colors.fg.green, "\nA contanumero: " + conta.numero + 
+        console.log(colors.fg.green, "\nA conta numero: " + conta.numero + 
                         " foi criada com sucesso!", colors.reset);
     }
 
@@ -61,15 +61,47 @@ export class ContaController implements ContaRepository {
     }
 
     sacar(numero: number, valor: number): void {
-        throw new Error("Method not implemented.");
+        let conta = this.buscarNoArray(numero);
+
+        if(conta != null) {
+
+            if(conta.sacar(valor) == true){
+                console.log(colors.fg.green, "\nO Saque na Conta numero: "+numero+
+                    " foi efetuado com sucesso!", colors.reset);
+            }
+        }else {
+            console.log(colors.fg.red, "\nA Conta numero: "+numero+
+                " nao foi encontrada!", colors.reset);
+        }
     }
 
     depositar(numero: number, valor: number): void {
-        throw new Error("Method not implemented.");
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            conta.depositar(valor);
+            console.log(colors.fg.green, "\nO Deposito na Conta numero: "+numero+
+                " foi efetuado com sucesso!", colors.reset);
+        }else {
+            console.log(colors.fg.red, "\A Conta numero: " + numero +
+                " nao foi encontrada!", colors.reset);
+        }
     }
 
-    transgerir(numeroOrigem: number, numeroDestino: number, valor: number): void {
-        throw new Error("Method not implemented.");
+    transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
+        let contaOrigem = this.buscarNoArray(numeroOrigem);
+        let contaDestino = this.buscarNoArray(numeroDestino);
+
+        if(contaOrigem != null && contaDestino != null) {
+            if(contaOrigem.sacar(valor)  == true) {
+                contaDestino.depositar(valor);
+                console.log(colors.fg.green, "\nA Transferencia da Conta numero: " + numeroOrigem +
+                    " para a Conta numero: " + numeroDestino + " foi efetuada com sucesso!", colors.reset);
+            }
+        }else {
+            console.log(colors.fg.red, "\nA Conta numero: " + numeroOrigem +
+                " e/ou a Conta numero: " +numeroDestino + " nao foram encontradas!" , colors.reset);
+        }
     }
     
     public gerarNumero(): number{
